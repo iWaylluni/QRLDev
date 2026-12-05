@@ -1,0 +1,50 @@
+# ==============================================================================
+# QRLDev Ecosystem — Strict .gitignore (Post-Quantum Security & Secret Hygiene)
+# ==============================================================================
+
+# --- CRITICAL: Wallet Secrets, Hex Seeds, Mnemonics & Keystores (NEVER COMMIT) ---
+.env
+.env.*
+!.env.example
+*hexseed*
+*hex_seed*
+*mnemonic*
+*seedphrase*
+*wallet*.json
+!package.json
+!tsconfig.json
+*.key
+*.pem
+*.p12
+*.keystore
+secrets/
+
+# --- Node.js / TypeScript / Web ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.next/
+out/
+dist/
+build/
+coverage/
+.turbo/
+.cache/
+
+# --- Smart Contracts / QRVM / Hyperion Artifacts ---
+artifacts/
+cache/
+typechain-types/
+broadcast/
+
+# --- OS / IDE ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*.log
