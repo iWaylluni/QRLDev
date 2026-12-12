@@ -20,6 +20,7 @@ qrl-wallet*.json
 *.p12
 *.keystore
 secrets/
+private-docs/
 
 # --- Node.js / TypeScript / Web ---
 node_modules/
