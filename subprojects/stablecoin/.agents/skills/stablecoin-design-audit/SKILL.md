@@ -32,3 +32,7 @@ Evaluate candidate designs on four dimensions:
 * Minimum Collateralization Ratio (MCR) and liquidation penalty invariants tested under extreme volatility.
 * Stale-price circuit breaker (`block.timestamp - updatedAt > maxStaleness` -> revert/pause).
 * Supply caps and debt ceilings for phased Testnet V3 -> Mainnet rollout.
+
+## 4. Preventive Governance & Consistency Gate
+* **Blocking ADR Enforcement:** Never transition `TSK-P2-01` or `TSK-P2-02` out of `BLOCKED` in `docs/00-Meta/QRL_Execution_Tracker.md` until `TSK-P0-02` is verified and `ADR-005` reaches `ACCEPTED`.
+* **SOP & SSOT Sync:** Prefix all sub-project docs with `QRL_STBL_`, use portable repository-relative paths (`Parent Constitution: GEMINI.md`), and synchronize both `subprojects/stablecoin/docs/QRL_STBL_DOCUMENT_INDEX.md` and `docs/QRL_DOCUMENT_INDEX.md`.

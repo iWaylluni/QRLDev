@@ -29,6 +29,10 @@ Standardizes post-quantum wallet security, key lifecycle management, and direct 
 Every `QRLDev` App MUST connect through the shared SDK methods:
 * `connect()` -> returns active 129-char `Q...` account(s) and chain/L2 context.
 * `getBalance(address, asset)` -> queries QRL L1 (via `@theqrl/web3`), ZRC-20 stablecoin, and L2 `fast-coin`.
-* `signAndSendTransaction(tx)` -> signs locally with ML-DSA-87 and broadcasts to L1 RPC or L2 endpoint.
+* `signAndSendTransaction(tx)` -> signs locally with ML-DSA-87 and broadcasts to a geofenced QRLDev-hosted RPC proxy, third-party public L1 RPC, or geofenced L2 relayer endpoint.
 * `signMessage(domain, payload)` -> domain-separated post-quantum authentication/intent signing.
 * `disconnect()` / `lock()` -> clears in-memory decrypted key buffers immediately.
+
+## 4. Preventive Governance & Consistency Gate
+* **Blocking ADR Enforcement:** Never transition `TSK-P1-03` out of `BLOCKED` in `docs/00-Meta/QRL_Execution_Tracker.md` or ship production SDK code until `TSK-P1-02` is verified and `ADR-006` reaches `ACCEPTED`.
+* **SOP & SSOT Sync:** Prefix all sub-project docs with `QRL_WLT_`, use portable repository-relative paths (`Parent Constitution: GEMINI.md`), and synchronize both `subprojects/wallet-sdk/docs/QRL_WLT_DOCUMENT_INDEX.md` and `docs/QRL_DOCUMENT_INDEX.md`.

@@ -10,9 +10,11 @@
 *hex_seed*
 *mnemonic*
 *seedphrase*
-*wallet*.json
-!package.json
-!tsconfig.json
+*keystore*.json
+*wallet-backup*.json
+*wallet_backup*.json
+wallet.json
+qrl-wallet*.json
 *.key
 *.pem
 *.p12

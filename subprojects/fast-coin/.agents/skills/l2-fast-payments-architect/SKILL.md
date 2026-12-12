@@ -28,7 +28,12 @@ Compare candidate architectures (Optimistic Rollup, Post-Quantum State/Payment C
 * **Forced-Exit Guarantee:** Cryptographic inclusion proof allowing L1 withdrawal without sequencer cooperation.
 * **Multi-Asset Support:** Native support for both `fast-coin` and `stablecoin` balances.
 
-## 3. Bridge & Settlement Audit Checklist
+## 3. Bridge, Compliance & Settlement Audit Checklist
 * Replay protection across L1 and L2 domain separators (`chainId`, `bridgeAddress`, `nonce`).
 * Strict canonical accounting: total L2 minted supply MUST NEVER exceed L1 locked collateral (`L2_supply <= L1_locked`).
 * Fraud/challenge window or validity proof verification free of classical ECDSA assumptions.
+* Any QRLDev-operated L2 sequencer/relayer API MUST sit behind `subprojects/compliance-kit` HTTP `451` geoblocking and reflect that boundary in architecture diagrams.
+
+## 4. Preventive Governance & Consistency Gate
+* **Blocking ADR Enforcement:** Never transition `TSK-P3-01` or `TSK-P3-02` out of `BLOCKED` in `docs/00-Meta/QRL_Execution_Tracker.md` until `TSK-P0-03` is verified and `ADR-004` reaches `ACCEPTED`.
+* **SOP & SSOT Sync:** Prefix all sub-project docs with `QRL_FAST_`, use portable repository-relative paths (`Parent Constitution: GEMINI.md`), and synchronize both `subprojects/fast-coin/docs/QRL_FAST_DOCUMENT_INDEX.md` and `docs/QRL_DOCUMENT_INDEX.md`.

@@ -2,10 +2,10 @@
 ## Scope, Open Discovery Gate & Design Constraints
 
 > **ID:** QRL_STBL_Charter  
-> **Version:** 0.1  
-> **Last Updated:** 2026-12-05  
+> **Version:** 0.2  
+> **Last Updated:** 2026-12-12  
 > **Status:** DRAFT  
-> **Parent Constitution:** `C:\QRLDev\GEMINI.md`  
+> **Parent Constitution:** `GEMINI.md`  
 
 ---
 
@@ -16,7 +16,7 @@ Establish a reliable, quantum-resistant stablecoin for payments, pricing, and De
 The monetary/collateralization model is intentionally held in **`DRAFT`** pending ecosystem research:
 1. Investigate whether any stablecoin protocol or standard is already deployed or under active development on QRL 2.0 Testnet V3.
 2. Compare adopting/integrating an existing solution vs. building a native non-custodial CDP stablecoin (e.g., over-collateralized by QRL) or hybrid model.
-3. Record the final decision in `ADR-005` (`C:\QRLDev\docs\02-Architecture\QRL_Architecture_Decision_Records.md`).
+3. Record the final decision in `ADR-005` (`docs/02-Architecture/QRL_Architecture_Decision_Records.md`).
 
 ## 3. Non-Negotiable Constraints
 * Must operate natively on QRL 2.0 Testnet V3 (64-byte `Q...` addresses, QRVM/Hyperion, ZRC-20).

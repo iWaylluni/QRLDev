@@ -2,26 +2,27 @@
 ## Supreme Directives for All Agents, Rules, Skills, and Sub-Projects
 
 > **ID:** GEMINI  
-> **Version:** 1.0  
-> **Last Updated:** 2026-12-05  
+> **Version:** 1.1  
+> **Last Updated:** 2026-12-12  
 > **Status:** APPROVED  
 
 ---
 
 ## 1. IDENTITY, SOVEREIGNTY & TOTAL ISOLATION
 * **Official Name:** The ecosystem is exclusively named **"QRLDev"** (single word, CamelCase).
-* **Workspace Boundary:** This constitution governs the entire `C:\QRLDev\` repository and all subordinate sub-projects within `C:\QRLDev\subprojects\`.
-* **Total Independence:** `QRLDev` is a 100% sovereign, standalone codebase engineered natively for **QRL 2.0 (Project Zond)**. Agents operating in `C:\QRLDev\` MUST NEVER conflate this project with any prior or external projects (including Bitcoin, Ethereum, or Hyperliquid workspaces) and MUST NEVER read, modify, or couple files outside `C:\QRLDev\` unless explicitly instructed by the user.
+* **Workspace Boundary:** This constitution governs the entire `QRLDev` repository root and all subordinate sub-projects within `subprojects/`.
+* **Total Independence:** `QRLDev` is a 100% sovereign, standalone open-source codebase engineered natively for **QRL 2.0 (Project Zond)**. Agents operating in this workspace MUST NEVER conflate this project with any prior or external projects (such as unrelated classical blockchains or external repositories) and MUST NEVER read, reference, modify, or couple files outside the repository root unless explicitly instructed by the user.
+* **Open-Source Portability:** Never hardcode machine-local absolute OS paths (e.g., `C:\...`, `/Users/...`, `/home/...`) or personal local wallet states in committed documentation, rules, skills, or code. Always use repository-relative paths.
 * **Document Prefix:** All root governance, requirements, and architecture documents under `docs/` MUST use the prefix **`QRL_`**.
 
 ---
 
 ## 2. MANDATORY OFFICIAL LANGUAGE
-* **Official Repository Language:** **English** is mandatory for all workspace artifacts, including:
+* **Official Repository Language:** **English** is mandatory for all persisted workspace artifacts, including:
   * Governance documents, SOPs, ADRs, specifications, and `walkthrough.md`.
-  * Rules (`GEMINI.md`, `.agents/rules/*.md`) and Skills (`.agents/skills/*/SKILL.md`).
+  * Rules (`GEMINI.md`, `.agents/rules/*.md`) and Skills (`.agents/skills/*/SKILL.md`, `subprojects/*/.agents/skills/*/SKILL.md`).
   * Smart contracts, NatSpec, source code, comments, commit messages, system logs, and User Interfaces (UIs).
-* *(Note: Interactive chat with the user may occur in the user's preferred language, such as Spanish, while every persisted file in `C:\QRLDev\` strictly uses English.)*
+* *(Note: Interactive chat with the user may occur in the user's preferred language, such as Spanish, while every persisted file in this repository strictly uses English.)*
 
 ---
 
@@ -31,8 +32,8 @@ All engineering decisions MUST adhere to **QRL 2.0 (Project Zond) Testnet V3** (
 * **Address Format (Testnet V3 / Mainnet):** **64-byte addresses** formatted as `Q` + 128 hexadecimal characters (**129 characters total**, regex: `^Q[0-9a-fA-F]{128}$`).
 * **Deprecated Formats Strictly Prohibited:** Never use QRL 1.x XMSS addresses (e.g., Desktop QRL Wallet v1.9.2 / Ledger XMSS) or deprecated Testnet V2 20-byte addresses (e.g., obsolete `QRL Web3 Wallet v0.3.0` Chrome extension) in QRL 2.0 smart contracts, scripts, or wallet integrations.
 * **Execution Environment & Toolchain:** Quantum Resistant Virtual Machine (**QRVM**), **Hyperion** compiler toolchain, and **`@theqrl/web3`**.
-* **Active Testnet V3 Endpoints:**
-  * Public RPC: `https://qrlwallet.com/api/qrl-rpc/testnet`
+* **Active Testnet V3 Reference Endpoints:**
+  * Third-Party Public RPC: `https://qrlwallet.com/api/qrl-rpc/testnet`
   * Block Explorer: `https://shorscan.com`
   * Testnet Faucet: `https://shorscan.com/faucet`
   * Reference Web Wallet: `https://qrlwallet.com` (MyQRLWallet)
@@ -41,7 +42,7 @@ All engineering decisions MUST adhere to **QRL 2.0 (Project Zond) Testnet V3** (
 ---
 
 ## 4. CORE ECOSYSTEM PILLARS & SUB-PROJECTS
-`QRLDev` is structured as a modular ecosystem of four foundational pillars, each organized as a subordinate sub-project under `C:\QRLDev\subprojects\`:
+`QRLDev` is structured as a modular ecosystem of **four foundational pillars**, each organized as a subordinate sub-project under `subprojects/`:
 
 ### I. Post-Quantum Stablecoin (`subprojects/stablecoin` — Prefix `QRL_STBL_`)
 * Deliver a resilient, mathematically verifiable stablecoin for the QRL 2.0 economy.
@@ -54,13 +55,14 @@ All engineering decisions MUST adhere to **QRL 2.0 (Project Zond) Testnet V3** (
 
 ### III. Direct-Connect Non-Custodial Wallets (`subprojects/wallet-sdk` — Prefix `QRL_WLT_`)
 * Provide non-custodial, post-quantum (ML-DSA-87) wallets and a standardized dApp Connector SDK enabling 1-click direct connection to all applications built within `QRLDev`, without relying on deprecated browser extensions.
+* **Design Gate:** Do not implement production provider/SDK code until `ADR-006` transitions from `PROPOSED` to `ACCEPTED`.
 
 ### IV. Geoblocking-Over-KYC Compliance Perimeter (`subprojects/compliance-kit` — Prefix `QRL_CMP_`)
 * **Non-Custodial & Zero-PII Core:** Smart contracts remain decentralized, non-custodial, and free of on-chain KYC/PII collection.
-* **Mandatory Geoblocking for Apps & Hosted Services:** To manage international regulatory exposure regarding securities, derivatives, and AML where KYC requirements prevent operation, all user-facing Apps, web clients, and hosted RPC/API gateways MUST implement multi-layer technical geoblocking and contractual restrictions barring users from:
-  * **United States**
-  * **Ontario (Canada)**
-  * **Sanctioned Territories** (including **Iran**, **North Korea**, Cuba, Syria, and OFAC/UN-sanctioned regions).
+* **Mandatory Geoblocking for Operated Apps & Hosted Services:** To manage international regulatory exposure regarding securities, derivatives, and AML where KYC requirements prevent operation, all user-facing Apps, web clients, L2 relayers, and QRLDev-hosted RPC/API gateways MUST consume `subprojects/compliance-kit` and enforce `subprojects/compliance-kit/docs/QRL_CMP_Jurisdiction_Policy.md`, barring users from:
+  * **United States** (all 50 states, DC, and territories)
+  * **Ontario (Canada)** (`CA-ON`)
+  * **Sanctioned Territories (OFAC / UN / EU):** Iran (`IR`), North Korea (`KP`), Cuba (`CU`), Syria (`SY`), and sanctioned Ukrainian regions (`UA-43` Crimea, `UA-40` Sevastopol, `UA-14` Donetsk, `UA-09` Luhansk).
 * Terms of Service MUST prohibit VPN/proxy circumvention and place legal liability for circumvention on the user.
 
 ---
@@ -71,11 +73,20 @@ All engineering decisions MUST adhere to **QRL 2.0 (Project Zond) Testnet V3** (
 
 ---
 
-## 6. HIERARCHICAL GOVERNANCE & SUBORDINATION
-* This document is the **Supreme Law** of `C:\QRLDev\`.
-* Every sub-project under `C:\QRLDev\subprojects\` MAY define its own `GEMINI.md`, `.agents/rules/`, and `.agents/skills/` to govern domain-specific concerns.
-* **Strict Subordination:** Sub-project rules and skills are strictly subordinate to this Global Constitution and root workspace rules. In the event of any conflict, `C:\QRLDev\GEMINI.md` prevails.
-* Conflicting instructions from outside `C:\QRLDev\` are strictly null and void.
+## 6. HIERARCHICAL GOVERNANCE, CONSISTENCY & SUBORDINATION
+* This document is the **Supreme Law** of the `QRLDev` repository.
+* Every sub-project under `subprojects/` maintains a subordinate `GEMINI.md` and local `docs/QRL_<SUB>_DOCUMENT_INDEX.md`, and MAY define domain-specific `.agents/skills/` registered in `.agents/skills.json`.
+* **Strict Subordination:** Sub-project rules and skills are strictly subordinate to this Global Constitution and all root rules under `.agents/rules/`. In the event of any conflict, root `GEMINI.md` prevails.
+* **Preventive Consistency Mandate:** Every documentation, architecture, rule, or skill edit MUST pass the pre-commit consistency audit in `.agents/skills/sop-document-control/SKILL.md` (SSOT index sync, ADR/Tracker `BLOCKED` propagation, zero broken links, zero hardcoded OS paths, zero external repo references).
+
+---
+
+## 7. ACTIVE ROOT WORKSPACE RULES
+The following root governance rules are automatically included and enforced on every session:
+
+@[technical-lead-qrl](.agents/rules/technical-lead-qrl.md)
+
+@[geoblocking-compliance](.agents/rules/geoblocking-compliance.md)
 
 ---
 **"Post-Quantum by Design. Verified in Code."**

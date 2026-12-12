@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "path": "subprojects/stablecoin/.agents/skills"
+    },
+    {
+      "path": "subprojects/fast-coin/.agents/skills"
+    },
+    {
+      "path": "subprojects/wallet-sdk/.agents/skills"
+    }
+  ]
+}

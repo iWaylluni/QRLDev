@@ -28,8 +28,10 @@ Guarantees cryptographic soundness, smart contract safety, and economic solvency
 ## 3. Economic, Stablecoin & L2 Bridge Vectors
 * **Stablecoin Solvency:** Audit collateralization ratios, liquidation incentives, bad-debt socialization, and oracle freshness/deviation circuit breakers.
 * **L1↔L2 Bridge & Exit Safety:** Verify users retain a trust-minimized forced-exit path to QRL L1 even if L2 sequencers/operators go offline or censor transactions.
-* **Gas & DoS Resistance:** Account for large ML-DSA-87 calldata (~4.6 KB/signature) to prevent block gas limit DoS in batch settlement or multi-sig verification loops.
+* **Gas & DoS Resistance:** Account for large ML-DSA-87 calldata (~4,627 bytes / ~4.6 KB per signature) to prevent block gas limit DoS in batch settlement or multi-sig verification loops.
 
-## 4. Secret & Supply-Chain Hygiene
-* Scan code, tests, configs, and docs to ensure zero hardcoded seeds, private keys, or mnemonics.
+## 4. Secret, `.gitignore` & Supply-Chain Hygiene (Preventive Gate)
+* Scan code, tests, configs, and docs to ensure zero hardcoded seeds, private keys, mnemonics, personal wallet states, or machine-local OS paths (`C:\...`, `/Users/...`, `/home/...`).
+* Verify `.gitignore` accurately blocks secret artifacts (`.env`, `*hexseed*`, `*mnemonic*`, `*keystore*.json`, `*wallet-backup*.json`, `wallet.json`, `secrets/`) without overly broad globs (such as `*wallet*.json`) that could accidentally mask legitimate SDK configs or ABI files.
 * Pin exact dependency versions for cryptographic and `@theqrl/*` packages.
+* Verify all prerequisite ADRs (`ADR-004`, `ADR-005`, `ADR-006`) are `ACCEPTED` before auditing production implementation PRs.
