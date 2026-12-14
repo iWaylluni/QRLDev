@@ -1,9 +1,9 @@
-# SUB-PROJECT CONSTITUTION: QRLDev L2 FAST-COIN (`fast-coin`)
-## Subordinate Directives for Ultra-Fast, Ultra-Low-Cost Layer-2 Currency
+# SUB-PROJECT CONSTITUTION: QRLDev FAST PAYMENTS (`fast-coin`)
+## Subordinate Directives for Gas-Sponsored Payments & Non-Custodial Payment Channels
 
 > **ID:** QRL_FAST_GEMINI  
-> **Version:** 1.1  
-> **Last Updated:** 2026-12-12  
+> **Version:** 1.2  
+> **Last Updated:** 2026-12-14  
 > **Status:** APPROVED  
 > **Parent Constitution:** `GEMINI.md`  
 
@@ -13,18 +13,20 @@
 This sub-project is **strictly subordinate** to root `GEMINI.md` and all root rules under `.agents/rules/`. In the event of any conflict, the root Constitution prevails.
 
 ## 2. MISSION & SCOPE
-* **Domain:** Design and deliver an **ultra-fast, ultra-low-cost currency operating on Layer-2 (L2)** anchored to **QRL 2.0 (Project Zond) L1** for post-quantum settlement finality.
-* **Why L2 is Mandatory:** QRL 2.0 L1 blocks take ~60 seconds and ML-DSA-87 signatures are ~4,627 bytes. Achieving sub-second UX and micro-cent transaction costs requires L2 execution with batched L1 settlement.
+* **Domain:** Deliver an **instant, gasless, low-cost payment experience** anchored to **QRL 2.0 (Project Zond RC1 → Mainnet)** without operating an unlicensed custodial ledger (`ADR-003`, `ADR-004`).
+* **Phased Architecture:** Overcome ~60s blocks, ~4–6h epoch finalization, ~4,627-byte ML-DSA-87 signatures, and the lack of native protocol AA via:
+  1. **Stage 1 (RC1 Demo & Launch UX):** Geofenced **gas-sponsor relayers** calling `mldsa87verify` (~`245,000` gas/check; Keccak-512 `"\x19QRL Signed Message:\n"` + `"ZOND"` + `0x01`) + signed preconfirmations.
+  2. **Stage 2 (Scaling):** **Non-custodial hub-and-spoke contract payment channels** with on-chain `mldsa87verify` (`125,000` gas) dispute settlement and trust-minimized L1 forced exits. *(Full rollups/validiums are deferred out of the critical path.)*
 * **Document Prefix:** All documents inside `subprojects/fast-coin/docs/` MUST use the prefix **`QRL_FAST_`** and synchronize with [`docs/QRL_FAST_DOCUMENT_INDEX.md`](docs/QRL_FAST_DOCUMENT_INDEX.md).
 
-## 3. MANDATORY DISCOVERY GATE (BLOCKING)
-* **No Implementation Before Discovery:** Do NOT lock the L2 protocol topology or deploy production L1 bridge contracts until `TSK-P0-03` (Survey of existing QRL 2.0 Layer-2, rollup, or fast-payment initiatives) is completed and `ADR-004` in `docs/02-Architecture/QRL_Architecture_Decision_Records.md` transitions to `ACCEPTED`. Both `TSK-P3-01` and `TSK-P3-02` MUST remain `BLOCKED` until then.
+## 3. MANDATORY DECISION GATES (BLOCKING)
+* **No Production Implementation Before RC1 Benchmark & ADR Acceptance:** Do NOT lock channel dispute economics or deploy production payment contracts until `TSK-P0-03` (Discovery) and `TSK-P0-04` (RC1 gas benchmark) are completed and `ADR-004` in `docs/02-Architecture/QRL_Architecture_Decision_Records.md` transitions to `ACCEPTED`. Both `TSK-P3-01` and `TSK-P3-02` MUST remain `BLOCKED` until then.
 
 ## 4. DOMAIN ENGINEERING INVARIANTS
-1. **End-to-End Post-Quantum Security:** L2 authentication, state roots, and L1 bridge proofs MUST NOT downgrade to classical ECDSA (`secp256k1`).
-2. **Trust-Minimized Forced Exits:** Users MUST always retain a verifiable L1 escape hatch to recover funds directly from QRL 2.0 L1 if L2 operators/sequencers go offline or attempt censorship.
-3. **Sub-Second & Ultra-Low-Cost Targets:** Architecture must amortize ML-DSA-87 calldata costs via batching/aggregation so per-transfer fees remain negligible.
-4. **Multi-Asset L2 & Geofenced Relayer Readiness:** Design the L2 rail to support both native `fast-coin` and bridged `stablecoin` transfers seamlessly, with any QRLDev-operated L2 sequencer/relayer API enforced behind `subprojects/compliance-kit` HTTP `451` geoblocking.
+1. **ML-DSA-87 Only — NEVER XMSS in Channels:** Channel state updates sign thousands of transitions; stateful XMSS MUST NEVER be used in payment channels or relayers. Never downgrade to classical ECDSA (`secp256k1` / Lightning algebra).
+2. **Non-Custodial & Forced-Exit Guarantee:** Never operate an unlicensed custodial ledger (`ADR-003`). Channel users MUST always retain a verifiable on-chain forced-exit escape hatch if a hub/relayer censors or goes offline.
+3. **Geofenced Operator Boundary:** Every QRLDev-operated gas-sponsor relayer and payment hub API MUST sit behind `subprojects/compliance-kit` HTTP `451` geoblocking with Zero-PII logging.
+4. **Multi-Asset USD-First Readiness:** Prioritize gasless transfers of the QRLDev USD stablecoin (`subprojects/stablecoin`) with zero native QRL onboarding friction; no separate native L2 token planned in initial phases.
 
 ---
 *"Post-Quantum by Design. Verified in Code."*

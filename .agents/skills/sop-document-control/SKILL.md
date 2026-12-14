@@ -45,9 +45,9 @@ Enforces unified naming, metadata, versioning, language, portability, Single Sou
    * Sub-project changes MUST update both the sub-project's `docs/QRL_<SUB>_DOCUMENT_INDEX.md` and (when version/status of top-level charters or new sub-projects change) `docs/QRL_DOCUMENT_INDEX.md`.
 
 4. **Official Language, Portability & Isolation Check:**
-   * Confirm 100% of persisted prose, code comments, NatSpec, commits, and logs are in **English**.
+   * Confirm 100% of tracked prose, code comments, NatSpec, commits, and logs are in **English** (private/non-English working notes belong strictly inside gitignored `private-docs/`).
    * Confirm zero machine-local absolute OS paths (`C:\...`, `D:\...`, `/Users/...`, `/home/...`) anywhere in tracked files; use repository-relative paths only.
-   * Confirm zero references or edits to external repositories outside the `QRLDev` repository root.
+   * Confirm zero references or edits to external repositories outside `QRLDev`.
 
 ---
 
@@ -55,12 +55,12 @@ Enforces unified naming, metadata, versioning, language, portability, Single Sou
 Before committing or pushing any documentation, rule, skill, or architectural change, verify ALL seven preventive invariants:
 
 1. **Zero Broken Relative Links:** Validate every relative Markdown link `[text](path)` resolves to an existing file.
-2. **ADR -> Tracker `BLOCKED` Propagation:** For every `PROPOSED` ADR (`ADR-004`, `ADR-005`, `ADR-006`) or incomplete Discovery/Design Gate, confirm ALL downstream specification AND implementation tasks are marked `BLOCKED` in `docs/00-Meta/QRL_Execution_Tracker.md`.
+2. **ADR -> Tracker `BLOCKED` Propagation:** For every `PROPOSED` ADR (`ADR-004`, `ADR-005`, `ADR-006`, `ADR-007`) or incomplete Discovery/Design/Core-Dev Gate, confirm ALL downstream specification AND implementation tasks are marked `BLOCKED` in `docs/00-Meta/QRL_Execution_Tracker.md`.
 3. **Rule & Skill Discovery Integrity:**
    * Confirm root `GEMINI.md` includes `.agents/rules/technical-lead-qrl.md` and `.agents/rules/geoblocking-compliance.md` via `@[label](path)` and combined expanded size stays safely under 24,000 bytes.
    * Confirm every `subprojects/*/.agents/skills` directory is registered in `.agents/skills.json`.
    * Confirm every `SKILL.md` has valid YAML frontmatter (`name` + `description`).
 4. **Sub-Project Subordination Uniformity:** Confirm every `subprojects/<name>/GEMINI.md` explicitly subordinates to root `GEMINI.md` and **all root rules under `.agents/rules/`**.
-5. **Policy & Topology Alignment:** Confirm jurisdiction references match `subprojects/compliance-kit/docs/QRL_CMP_Jurisdiction_Policy.md` (`US` + territories, `CA-ON`, `IR`, `KP`, `CU`, `SY`, `UA-43`, `UA-40`, `UA-14`, `UA-09`) and architecture diagrams place all operated Apps, APIs, L2 relayers, and hosted RPC proxies inside the geoblocking perimeter.
-6. **No Ephemeral State in Strategic Docs:** Never store personal wallet balances, faucet snapshots, or local browser extension removals inside strategic charters or work plans; record point-in-time operational logs strictly in `walkthrough.md`.
+5. **Policy & Topology Alignment:** Confirm jurisdiction references match `subprojects/compliance-kit/docs/QRL_CMP_Jurisdiction_Policy.md` (`US` + territories, `CA-ON`, `IR`, `KP`, `CU`, `SY`, `UA-43`, `UA-40`, `UA-14`, `UA-09`) and architecture diagrams place all operated Apps, APIs, relayers, and hosted RPC proxies inside the geoblocking perimeter while separating external third-party RPCs and third-party regulated fiat partners.
+6. **No Ephemeral State or Private Docs in Tracked Strategic Files:** Never store personal wallet balances, personal names, fundraising notes, or local browser setup inside tracked charters/plans; keep private drafts in gitignored `private-docs/` and operational verification logs in `walkthrough.md`.
 7. **Post-Task Traceability:** Update `docs/00-Meta/QRL_Execution_Tracker.md` and `walkthrough.md` in the same change set.

@@ -1,27 +1,28 @@
 # Stablecoin Sub-Project Charter
-## Scope, Open Discovery Gate & Design Constraints
+## Scope, Decision Gates & Design Constraints
 
 > **ID:** QRL_STBL_Charter  
-> **Version:** 0.2  
-> **Last Updated:** 2026-12-12  
+> **Version:** 0.3  
+> **Last Updated:** 2026-12-14  
 > **Status:** DRAFT  
 > **Parent Constitution:** `GEMINI.md`  
 
 ---
 
 ## 1. Objective
-Establish a reliable, quantum-resistant stablecoin for payments, pricing, and DeFi across the `QRLDev` ecosystem on QRL 2.0 (Project Zond).
+Deliver a usable, quantum-resistant USD rail for payments and applications on **QRL 2.0 (Project Zond RC1 → Mainnet)** whose entire custody chain—from Hybrid Root Vault keys to origin bridge/issuer—declares honestly what is post-quantum and what remains classical.
 
-## 2. Current Status: Discovery Gate (`TSK-P0-02`)
-The monetary/collateralization model is intentionally held in **`DRAFT`** pending ecosystem research:
-1. Investigate whether any stablecoin protocol or standard is already deployed or under active development on QRL 2.0 Testnet V3.
-2. Compare adopting/integrating an existing solution vs. building a native non-custodial CDP stablecoin (e.g., over-collateralized by QRL) or hybrid model.
-3. Record the final decision in `ADR-005` (`docs/02-Architecture/QRL_Architecture_Decision_Records.md`).
+## 2. Current Status: Decision Gates (`TSK-P0-02`, `TSK-P0-05`, `ADR-005`, `ADR-007`)
+The formal smart contract specification remains in **`DRAFT`** pending closure of Phase 0 gates:
+1. **Initial Model Selected in Principle (`ADR-005`):** Start with an **imported/bridged USD token** (clearly labeled as bridged) or integration with a **licensed third-party white-label issuer partner**, deferring a QRL-collateralized CDP until deep QRL/USD liquidity and production oracles exist.
+2. **Hybrid Root Vault Confirmation (`TSK-P0-05` / `ADR-007`):** Confirm exact `XMSS (0x07)` gas cost and post-migration Mainnet permanence via `https://github.com/orgs/theQRL/discussions` before locking the initial hash-verifier leg (always replaceable for future `SLH-DSA`).
+3. **No Native Protocol Token:** No separate governance or utility token is planned for initial phases.
 
 ## 3. Non-Negotiable Constraints
-* Must operate natively on QRL 2.0 Testnet V3 (64-byte `Q...` addresses, QRVM/Hyperion, ZRC-20).
-* Must support seamless bridging to the `fast-coin` Layer-2 for ultra-fast, low-cost stable transfers.
-* Must align cleanly with `ADR-003` (Geoblocking-Over-KYC) and `subprojects/compliance-kit`.
+* Must operate natively on QRL 2.0 **RC1** (64-byte `Q...` addresses, 512-bit QRVM/Hyperion, Keccak-512, ZRC-20/QRC-20).
+* Must enforce strict per-period mint caps, timelocked verifier upgrades, public proof-of-reserves, and Honest Layer Labeling.
+* Must support gas-sponsored transfers (~`245,000` gas via relayers + `mldsa87verify`) and future `fast-coin` payment channels.
+* Must enforce the Two-Layer Regulatory Boundary (`ADR-003`): Zero-PII protocol/SDK + `compliance-kit` geoblocking, with fiat mint/redeem KYC strictly handled by licensed third-party partners.
 
 ---
 *"Post-Quantum by Design. Verified in Code."*

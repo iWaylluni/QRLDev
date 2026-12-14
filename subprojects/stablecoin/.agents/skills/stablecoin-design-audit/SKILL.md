@@ -1,38 +1,37 @@
 ---
 name: stablecoin-design-audit
 description: >-
-  Guides economic design, collateralization evaluation, oracle safety review,
-  and smart contract solvency auditing for the QRLDev Stablecoin sub-project.
-  Use when researching existing QRL stablecoins, drafting ADR-005, or reviewing
-  stablecoin contracts in subprojects/stablecoin.
+  Guides economic design, imported USD bridge/issuer evaluation, Hybrid Root
+  Vault mint-cap auditing, Honest Layer Labeling, and smart contract solvency
+  reviews for the QRLDev Stablecoin sub-project. Use when drafting ADR-005/007
+  or reviewing stablecoin contracts in subprojects/stablecoin.
 ---
 
 # Stablecoin Design & Solvency Audit Skill
 
 ## Purpose
-Ensures the QRLDev Stablecoin achieves durable peg stability, mathematical solvency, post-quantum security, and regulatory coherence with `ADR-003` (Geoblocking-Over-KYC).
+Ensures the QRLDev USD stablecoin rail achieves durable custody safety, strict capped minting, honest post-quantum layer disclosure, and regulatory coherence with `ADR-003` (Two-Layer Boundary), `ADR-005`, and `ADR-007`.
 
 ---
 
-## 1. Pre-Design Ecosystem Discovery Checklist (`TSK-P0-02`)
-Before proposing a greenfield stablecoin mechanism:
-1. Search QRL official channels, GitHub (`theQRL`), ShorScan verified contracts, and community ecosystem lists for existing QRL 2.0 stablecoins, wrapped dollar bridges, or ZRC-20 standards.
-2. Evaluate build-vs-integrate trade-offs (liquidity depth, post-quantum security, custody/KYC risk, audit status).
-3. Document findings in `subprojects/stablecoin/docs/` and update `ADR-005`.
+## 1. Pre-Design Ecosystem Discovery & Core-Dev Gate (`TSK-P0-02`, `TSK-P0-05`)
+1. Evaluate imported/bridged USD pathways vs. licensed third-party white-label issuer partners compatible with QRL 2.0 RC1 (64-byte addresses, 512-bit QRVM, Keccak-512) and ~4–6 hour L1 epoch finalization.
+2. Confirm QRL-collateralized CDPs remain deferred until deep QRL/USD liquidity and production price oracles exist.
+3. Confirm `XMSS (0x07)` gas cost and post-migration Mainnet permanence via `TSK-P0-05` (`theQRL/discussions`) before finalizing the Hybrid Root Vault's initial hash leg.
 
-## 2. Mechanism & Regulatory Coherence Matrix
-Evaluate candidate designs on four dimensions:
-* **Peg Resilience:** How does the system recover from a 50%+ QRL drawdown?
-* **Custody & KYC Impact:** Does minting/redemption require fiat banking rails (triggers KYC) or stay 100% on-chain non-custodial (compatible with Geoblocking-Over-KYC)?
-* **Oracle Attack Surface:** What happens if the QRL/USD price feed stalls, diverges, or is manipulated on thin liquidity?
-* **L2 Portability:** How cleanly can the stablecoin bridge onto `subprojects/fast-coin` L2?
+## 2. Mechanism, Custody & Honest-Labeling Matrix
+Evaluate candidate designs on five dimensions:
+* **Zero Uncapped Minting:** Hard per-period mint caps + timelocks + strict `AND` quorum (`M-of-N ML-DSA-87` + `1 hash sig` behind a replaceable verifier).
+* **Honest Layer Labeling:** Explicitly document which layers are post-quantum (QRL 2.0 ledger, transfers, root vault) vs. classical (origin chain bridge, off-chain fiat reserves, third-party fiat ramp).
+* **Two-Layer Regulatory Coherence (`ADR-003`):** Verify QRLDev stays non-custodial/Zero-PII and delegates all fiat banking/KYC strictly to licensed third-party partners.
+* **4–6h Finality & Bridge Safety:** Verify bridge inflow/outflow limits and confirmation windows account for QRL 2.0's ~4–6h epoch finalization.
+* **Gasless & Channel Compatibility:** Verify native Keccak-512 `"ZOND"` `0x01` sponsored-transfer support (`mldsa87verify`, ~245k gas) without relying on `ecrecover`.
 
-## 3. Smart Contract Solvency Checklist
-* Strict integer arithmetic (`(value * rate) / scale`); verify zero dust-drain exploits.
-* Minimum Collateralization Ratio (MCR) and liquidation penalty invariants tested under extreme volatility.
-* Stale-price circuit breaker (`block.timestamp - updatedAt > maxStaleness` -> revert/pause).
-* Supply caps and debt ceilings for phased Testnet V3 -> Mainnet rollout.
+## 3. Smart Contract Solvency & Invariant Checklist
+* Strict integer arithmetic (`(value * rate) / scale`); zero dust-drain exploits.
+* Automated invariant tests proving minting succeeds ONLY with valid dual-family quorum within period caps, and reverts in all other cases.
+* Emergency pause and timelocked verifier rotation tested under adversarial conditions.
 
 ## 4. Preventive Governance & Consistency Gate
-* **Blocking ADR Enforcement:** Never transition `TSK-P2-01` or `TSK-P2-02` out of `BLOCKED` in `docs/00-Meta/QRL_Execution_Tracker.md` until `TSK-P0-02` is verified and `ADR-005` reaches `ACCEPTED`.
+* **Blocking ADR Enforcement:** Never transition `TSK-P2-01` or `TSK-P2-02` out of `BLOCKED` in `docs/00-Meta/QRL_Execution_Tracker.md` until `TSK-P0-02`, `TSK-P0-05`, `ADR-005`, and `ADR-007` reach `ACCEPTED`.
 * **SOP & SSOT Sync:** Prefix all sub-project docs with `QRL_STBL_`, use portable repository-relative paths (`Parent Constitution: GEMINI.md`), and synchronize both `subprojects/stablecoin/docs/QRL_STBL_DOCUMENT_INDEX.md` and `docs/QRL_DOCUMENT_INDEX.md`.

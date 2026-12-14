@@ -2,8 +2,8 @@
 ## Supreme Directives for All Agents, Rules, Skills, and Sub-Projects
 
 > **ID:** GEMINI  
-> **Version:** 1.1  
-> **Last Updated:** 2026-12-12  
+> **Version:** 1.2  
+> **Last Updated:** 2026-12-14  
 > **Status:** APPROVED  
 
 ---
@@ -11,73 +11,68 @@
 ## 1. IDENTITY, SOVEREIGNTY & TOTAL ISOLATION
 * **Official Name:** The ecosystem is exclusively named **"QRLDev"** (single word, CamelCase).
 * **Workspace Boundary:** This constitution governs the entire `QRLDev` repository root and all subordinate sub-projects within `subprojects/`.
-* **Total Independence:** `QRLDev` is a 100% sovereign, standalone open-source codebase engineered natively for **QRL 2.0 (Project Zond)**. Agents operating in this workspace MUST NEVER conflate this project with any prior or external projects (such as unrelated classical blockchains or external repositories) and MUST NEVER read, reference, modify, or couple files outside the repository root unless explicitly instructed by the user.
-* **Open-Source Portability:** Never hardcode machine-local absolute OS paths (e.g., `C:\...`, `/Users/...`, `/home/...`) or personal local wallet states in committed documentation, rules, skills, or code. Always use repository-relative paths.
+* **Total Independence:** `QRLDev` is a 100% sovereign, standalone open-source codebase engineered natively for **QRL 2.0 (Project Zond)** as its primary chain adapter (`ADR-008`). Agents MUST NEVER conflate this project with external repositories or read/reference/modify files outside the repository root unless explicitly instructed by the user.
+* **Open-Source Portability & Privacy:** Never hardcode machine-local absolute OS paths (`C:\...`, `/Users/...`, `/home/...`), personal names/fundraising notes, or local wallet states in tracked files. Always use repository-relative paths. Keep any private/non-English working notes strictly inside gitignored `private-docs/`.
 * **Document Prefix:** All root governance, requirements, and architecture documents under `docs/` MUST use the prefix **`QRL_`**.
 
 ---
 
 ## 2. MANDATORY OFFICIAL LANGUAGE
-* **Official Repository Language:** **English** is mandatory for all persisted workspace artifacts, including:
-  * Governance documents, SOPs, ADRs, specifications, and `walkthrough.md`.
-  * Rules (`GEMINI.md`, `.agents/rules/*.md`) and Skills (`.agents/skills/*/SKILL.md`, `subprojects/*/.agents/skills/*/SKILL.md`).
-  * Smart contracts, NatSpec, source code, comments, commit messages, system logs, and User Interfaces (UIs).
-* *(Note: Interactive chat with the user may occur in the user's preferred language, such as Spanish, while every persisted file in this repository strictly uses English.)*
+* **Official Repository Language:** **English** is mandatory for all tracked workspace artifacts (docs, SOPs, ADRs, `walkthrough.md`, rules, skills, contracts, NatSpec, code, comments, commit messages, logs, and UIs).
+* *(Interactive chat with the user may occur in any preferred language, such as Spanish, while every tracked file in this repository strictly uses English.)*
 
 ---
 
-## 3. TARGET BLOCKCHAIN & POST-QUANTUM BASELINE (QRL 2.0 / ZOND)
-All engineering decisions MUST adhere to **QRL 2.0 (Project Zond) Testnet V3** (and future QRL 2.0 Mainnet) specifications:
-* **Post-Quantum Cryptography:** NIST-standardized **ML-DSA-87** (FIPS 204, Security Level 5). Never introduce classical ECDSA (`secp256k1` / `ecrecover`) as a root of trust for user custody or settlement finality.
-* **Address Format (Testnet V3 / Mainnet):** **64-byte addresses** formatted as `Q` + 128 hexadecimal characters (**129 characters total**, regex: `^Q[0-9a-fA-F]{128}$`).
-* **Deprecated Formats Strictly Prohibited:** Never use QRL 1.x XMSS addresses (e.g., Desktop QRL Wallet v1.9.2 / Ledger XMSS) or deprecated Testnet V2 20-byte addresses (e.g., obsolete `QRL Web3 Wallet v0.3.0` Chrome extension) in QRL 2.0 smart contracts, scripts, or wallet integrations.
-* **Execution Environment & Toolchain:** Quantum Resistant Virtual Machine (**QRVM**), **Hyperion** compiler toolchain, and **`@theqrl/web3`**.
-* **Active Testnet V3 Reference Endpoints:**
-  * Third-Party Public RPC: `https://qrlwallet.com/api/qrl-rpc/testnet`
-  * Block Explorer: `https://shorscan.com`
-  * Testnet Faucet: `https://shorscan.com/faucet`
-  * Reference Web Wallet: `https://qrlwallet.com` (MyQRLWallet)
-* **Base Layer Physics:** Account for QRL 2.0 L1 block times (~60 seconds) and large post-quantum signatures (~4,627 bytes for ML-DSA-87) in all architectural designs.
+## 3. TARGET BLOCKCHAIN & POST-QUANTUM BASELINE (QRL 2.0 / ZOND RC1)
+All QRL 2.0 adapter engineering MUST adhere to **QRL 2.0 (Project Zond) Official Public RC1** (and future QRL 2.0 Mainnet; no Mainnet ETA yet):
+* **Post-Quantum Cryptography & Crypto-Agility (`ADR-007`):**
+  * **Daily User Transactions & Payment Channels:** NIST **ML-DSA-87** (FIPS 204, Security Level 5) exclusively. Never introduce classical ECDSA (`secp256k1` / `ecrecover`) as a trust root.
+  * **High-Value Root Operations (Hybrid Vault):** Policy targets dual-family verification (`M-of-N ML-DSA-87` **AND** `1 hash-based signature`) behind a timelocked, replaceable verifier module—using `XMSS` strictly offline in RC1/testnet pending core-dev confirmation of `0x07` permanence (`TSK-P0-05`), and upgrading to stateless **SLH-DSA (FIPS 205)** once QRL finalizes parameters and activates it.
+* **Address & State Format (RC1 / Mainnet):** **64-byte addresses** (`^Q[0-9a-fA-F]{128}$`, 129 chars), **512-bit state words**, and **Keccak-512** hashing (`go-qrl`). Hyperion contracts are NOT 1:1 portable to 256-bit/20-byte EVM chains (`ADR-008`).
+* **Deprecated Formats Strictly Prohibited:** Reject QRL 1.x XMSS user wallets (e.g., Desktop v1.9.2 / Ledger XMSS) for daily accounts or payment channels, and reject deprecated Testnet V2 20-byte addresses (`v0.3.0` extension). *(XMSS is allowed solely inside the offline root-vault verifier pending `TSK-P0-05`, never in user wallets or channels.)*
+* **Execution, Precompiles & Sponsorship Physics:**
+  * **Toolchain:** **QRVM**, **Hyperion**, **`@theqrl/web3`**.
+  * **Base Layer Physics:** ~60-second blocks, **~4–6 hour epoch finalization**, ~4,627-byte ML-DSA-87 signatures, and no native protocol-level Account Abstraction yet.
+  * **On-Chain Precompiles (RC1 defined, not final):** `0x03` (`mldsa87verify`: `125,000` gas), `0x06` (`SHAKE256`: `240 + 48` gas/64B word), `0x07` (`XMSS` migration verifier: cost/permanence pending `TSK-P0-05`).
+  * **Gas Sponsorship:** Relayers + contracts calling `mldsa87verify` (~`245,000` gas per relayed check; Keccak-512 over `"\x19QRL Signed Message:\n" + length + message`, context `"ZOND"`, descriptor `0x01`).
+* **Active RC1 Reference Endpoints & Channels:**
+  * Block Explorer (migrated to RC1): `https://shorscan.com` | Faucet: `https://shorscan.com/faucet`
+  * Reference Web Wallet & Public RPC (migrated to RC1): `https://qrlwallet.com` | `https://qrlwallet.com/api/qrl-rpc/testnet`
+  * Core-Dev Technical Discussions: `https://github.com/orgs/theQRL/discussions`
 
 ---
 
 ## 4. CORE ECOSYSTEM PILLARS & SUB-PROJECTS
-`QRLDev` is structured as a modular ecosystem of **four foundational pillars**, each organized as a subordinate sub-project under `subprojects/`:
+`QRLDev` is structured as a modular ecosystem of **four foundational pillars** (`subprojects/`) built around a chain-agnostic TypeScript/SDK core with QRL 2.0 as the primary chain adapter (`ADR-008`), and **no native protocol token** planned in the initial phases:
 
 ### I. Post-Quantum Stablecoin (`subprojects/stablecoin` — Prefix `QRL_STBL_`)
-* Deliver a resilient, mathematically verifiable stablecoin for the QRL 2.0 economy.
-* **Discovery Gate:** Before finalizing the peg/collateralization mechanism (`ADR-005`), investigate existing stablecoin projects or standards already active in the QRL 2.0 ecosystem.
-* **Precision Mandate:** All accounting and smart contract math MUST use strict integer arithmetic (zero floating-point drift, multiply-before-divide).
+* Deliver a resilient USD rail for QRL 2.0 with **Honest Layer Labeling** (explicitly declaring which layers are post-quantum vs. classical origin/fiat reserves), strict **period mint caps**, and a **Hybrid Vault (`ADR-007`)**.
+* **Scope Gate (`ADR-005`):** Initial phase targets an **imported/bridged USD rail (or licensed third-party issuer partner)** rather than a QRL-collateralized CDP (deferred until deep QRL/USD liquidity and production oracles exist). All accounting MUST use strict integer math (multiply-before-divide).
 
-### II. Ultra-Fast, Ultra-Low-Cost L2 Currency (`subprojects/fast-coin` — Prefix `QRL_FAST_`)
-* Because QRL 2.0 L1 prioritizes post-quantum security (~60s block time, ML-DSA-87 signature footprint), high-frequency, near-zero-fee transactions MUST operate on a **Layer-2 (L2) architecture** anchored to QRL 2.0 L1 for final post-quantum settlement.
-* **Discovery Gate:** Before finalizing the L2 architecture (`ADR-004`), investigate existing QRL 2.0 L2, rollup, or fast-payment initiatives in the ecosystem.
+### II. Ultra-Fast, Ultra-Low-Cost L2 Payments (`subprojects/fast-coin` — Prefix `QRL_FAST_`)
+* Overcome ~60s blocks and ~4–6h finality with a phased payment rail (`ADR-004`): **gas-sponsored transactions (~245k gas) + signed preconfirmations** first, evolving into **non-custodial hub-and-spoke contract payment channels** (strictly ML-DSA-87; NEVER XMSS in channels; full rollups deferred out of the critical path).
 
-### III. Direct-Connect Non-Custodial Wallets (`subprojects/wallet-sdk` — Prefix `QRL_WLT_`)
-* Provide non-custodial, post-quantum (ML-DSA-87) wallets and a standardized dApp Connector SDK enabling 1-click direct connection to all applications built within `QRLDev`, without relying on deprecated browser extensions.
-* **Design Gate:** Do not implement production provider/SDK code until `ADR-006` transitions from `PROPOSED` to `ACCEPTED`.
+### III. Direct-Connect Non-Custodial Wallets & Portable SDK (`subprojects/wallet-sdk` — Prefix `QRL_WLT_`)
+* Provide a chain-agnostic TypeScript SDK core (`KeyKit`, policy engine, `ChainAdapter` — `ADR-008`) and direct-connect non-custodial ML-DSA-87 wallets supporting signature-scheme descriptors and gas-sponsored UX (`ADR-006`).
+* **Design Gate:** Do not ship production provider/SDK code until `ADR-006` transitions from `PROPOSED` to `ACCEPTED`.
 
 ### IV. Geoblocking-Over-KYC Compliance Perimeter (`subprojects/compliance-kit` — Prefix `QRL_CMP_`)
-* **Non-Custodial & Zero-PII Core:** Smart contracts remain decentralized, non-custodial, and free of on-chain KYC/PII collection.
-* **Mandatory Geoblocking for Operated Apps & Hosted Services:** To manage international regulatory exposure regarding securities, derivatives, and AML where KYC requirements prevent operation, all user-facing Apps, web clients, L2 relayers, and QRLDev-hosted RPC/API gateways MUST consume `subprojects/compliance-kit` and enforce `subprojects/compliance-kit/docs/QRL_CMP_Jurisdiction_Policy.md`, barring users from:
-  * **United States** (all 50 states, DC, and territories)
-  * **Ontario (Canada)** (`CA-ON`)
-  * **Sanctioned Territories (OFAC / UN / EU):** Iran (`IR`), North Korea (`KP`), Cuba (`CU`), Syria (`SY`), and sanctioned Ukrainian regions (`UA-43` Crimea, `UA-40` Sevastopol, `UA-14` Donetsk, `UA-09` Luhansk).
-* Terms of Service MUST prohibit VPN/proxy circumvention and place legal liability for circumvention on the user.
+* **Two-Layer Regulatory Boundary (`ADR-003`):** QRLDev's protocol, wallets, SDK, sponsored relayers, and contract payment channels remain **non-custodial and Zero-PII** (no unlicensed custodial ledger). Any fiat on/off-ramp or fiat-backed minting/redemption KYC MUST be handled strictly by a **licensed third-party regulated partner**.
+* **Mandatory Geoblocking on All QRLDev-Operated Interfaces:** Every operated App, web client, API, L2 relayer, and hosted RPC proxy MUST consume `subprojects/compliance-kit` and enforce `subprojects/compliance-kit/docs/QRL_CMP_Jurisdiction_Policy.md` (`US` + territories, `CA-ON`, and OFAC/UN/EU sanctioned regions: `IR`, `KP`, `CU`, `SY`, `UA-43`, `UA-40`, `UA-14`, `UA-09`).
 
 ---
 
 ## 5. SECRET & CREDENTIAL HYGIENE (ZERO TOLERANCE)
-* NEVER commit, print to logs, hardcode, or store in documentation any `hex seed` (`0x` + 102 hex chars), 34-word mnemonic phrase, private key, or encrypted wallet JSON.
+* NEVER commit, print to logs, hardcode, or store in documentation any `hex seed` (`0x` + 102 hex chars), 34-word mnemonic phrase, private key, XMSS key state, or encrypted wallet keystore backup.
 * Local deployment keys MUST reside exclusively in untracked `.env` files ignored by `.gitignore`.
 
 ---
 
 ## 6. HIERARCHICAL GOVERNANCE, CONSISTENCY & SUBORDINATION
-* This document is the **Supreme Law** of the `QRLDev` repository.
+* This document is the **Supreme Law** of `QRLDev`.
 * Every sub-project under `subprojects/` maintains a subordinate `GEMINI.md` and local `docs/QRL_<SUB>_DOCUMENT_INDEX.md`, and MAY define domain-specific `.agents/skills/` registered in `.agents/skills.json`.
-* **Strict Subordination:** Sub-project rules and skills are strictly subordinate to this Global Constitution and all root rules under `.agents/rules/`. In the event of any conflict, root `GEMINI.md` prevails.
-* **Preventive Consistency Mandate:** Every documentation, architecture, rule, or skill edit MUST pass the pre-commit consistency audit in `.agents/skills/sop-document-control/SKILL.md` (SSOT index sync, ADR/Tracker `BLOCKED` propagation, zero broken links, zero hardcoded OS paths, zero external repo references).
+* **Strict Subordination:** Sub-project rules and skills are strictly subordinate to root `GEMINI.md` and all root rules under `.agents/rules/`.
+* **Preventive Consistency Mandate:** Every edit MUST pass the pre-commit consistency audit in `.agents/skills/sop-document-control/SKILL.md` (SSOT index sync, ADR/Tracker `BLOCKED` propagation, zero broken links, zero hardcoded OS paths, zero external repo references).
 
 ---
 

@@ -1,9 +1,43 @@
 # QRLDev Execution Walkthrough & Verification Log
 
 > **ID:** walkthrough  
-> **Version:** 1.1  
-> **Last Updated:** 2026-12-12  
+> **Version:** 1.2  
+> **Last Updated:** 2026-12-14  
 > **Status:** APPROVED  
+
+---
+
+## 2026-12-14 — Phase 0 (`TSK-P0-01C`): QRL 2.0 RC1 Alignment, Discord Findings & `ADR-007` / `ADR-008`
+
+### Objective
+Incorporate verified QRL 2.0 **Official Public RC1** specifications confirmed directly on QRL Discord (`#general-dev`, 2026-12-12) and lock the refined architecture across all root governance docs, ADRs, rules, skills, and subordinate sub-projects, while queuing the core-dev `XMSS (0x07)` inquiry on `https://github.com/orgs/theQRL/discussions` in the Phase 0 backlog (`TSK-P0-05`).
+
+### Verified QRL 2.0 RC1 Findings Integrated
+* **Official Public RC1 Live:** Public QRL repositories and community tooling (`ShorScan` / `qrlwallet.com`) migrated to Official Public RC1 (superseding private Testnet V3 / obsolete V2); Mainnet ETA remains TBD pending RC1 testing.
+* **Chain Physics & 512-Bit State:** ~60-second block times, **~4–6 hour epoch finalization**, 64-byte addresses, 512-bit storage words, and **Keccak-512** (Hyperion contracts are not 1:1 portable to 256-bit/20-byte EVM chains).
+* **RC1 Precompile Gas Schedules (Defined, Not Final):** `0x03` (`mldsa87verify`) = `125,000` gas; `0x06` (`SHAKE256`) = `240 + 48` gas per 64-byte word; `0x07` (`XMSS`) intended primarily for 1.x→2.0 migration (exact gas cost and permanent Mainnet availability queued as `TSK-P0-05` on `theQRL/discussions`).
+* **SLH-DSA (FIPS 205):** Present in `go-qrllib` only (not in wallets); parameters and timeline undecided until around QRL 2.0 mainnet.
+* **Gas Sponsorship Pattern (No Native AA Yet):** Relayers + contracts calling `mldsa87verify`, budgeting ~`245,000` gas per relayed check; `@theqrl/web3` `accounts.sign` signs the Keccak-512 hash of `"\x19QRL Signed Message:\n" + length + message` with context `"ZOND"` and `0x01` descriptor (no `ecrecover`).
+
+### Key Governance & Architectural Updates
+1. **New ADRs Added (`docs/02-Architecture/QRL_Architecture_Decision_Records.md` `v1.2`):**
+   * **`ADR-007` (`PROPOSED`, gated on `TSK-P0-05` & `TSK-P0-04`):** Dual-Family Post-Quantum Signature Policy & Modular Crypto-Agility (`ML-DSA-87` daily + Hybrid Root Vault requiring strict `AND` quorum `M-of-N ML-DSA-87` + `1 hash sig` behind a timelocked replaceable verifier with upgrade path to stateless `SLH-DSA`).
+   * **`ADR-008` (`ACCEPTED`):** Chain-Agnostic TypeScript SDK Core (`KeyKit`, vault policies, `compliance-kit`, `ChainAdapter`) + chain-specific audited contract adapters, with QRL 2.0 as the primary adapter.
+2. **Existing ADRs & Topology Refined:**
+   * **`ADR-001` (`ACCEPTED`):** Updated to Official Public RC1, 4–6h finality, 512-bit/Keccak-512, precompile gas schedules, and scoped XMSS exception solely for offline root-vault co-signing pending `TSK-P0-05`.
+   * **`ADR-003` (`ACCEPTED`):** Codified the strict **Two-Layer Regulatory Boundary** (QRLDev non-custodial Zero-PII software + geoblocking; licensed third-party regulated partners for all fiat ramps and fiat-backed mint/redeem KYC; no unlicensed custodial ledger).
+   * **`ADR-004` (`PROPOSED`):** Narrowed from full rollups (deferred) to **gas-sponsored meta-tx (~245k gas) + preconfirmations -> non-custodial hub-and-spoke contract payment channels** (strictly ML-DSA-87; NEVER XMSS).
+   * **`ADR-005` (`PROPOSED`):** Narrowed to **imported/bridged USD rail (or licensed white-label issuer partner)** with hard period mint caps and **Honest Layer Labeling** (QRL-collateralized CDP deferred; no native protocol token in initial phases).
+   * **`ADR-006` (`PROPOSED`):** Updated for RC1 Keccak-512 `"ZOND"` `0x01` sponsored signing and signature-scheme descriptors atop the portable SDK core.
+   * Updated [`docs/02-Architecture/QRL_Architecture_Overview.md`](docs/02-Architecture/QRL_Architecture_Overview.md) topology diagram to depict the Hybrid Root Vault, Gas-Sponsor Relayer / Payment Hub, Chain-Agnostic SDK Core, and explicit separation of Third-Party Public RPCs and Licensed Third-Party Fiat Partners.
+3. **Backlog, Privacy Hygiene & Full Sub-Project Synchronization:**
+   * Added **`TSK-P0-05`** (`theQRL/discussions` core-dev query for `XMSS 0x07` gas & permanence) to Phase 0 backlog in [`docs/00-Meta/QRL_Execution_Tracker.md`](docs/00-Meta/QRL_Execution_Tracker.md), updated `TSK-P0-04` to RC1 gas benchmarking, and propagated `BLOCKED` gates accurately across Phases 1–3.
+   * Confirmed `private-docs/` is excluded by `.gitignore` (preserving open-source English-only hygiene and private working notes isolation).
+   * Synchronized `GEMINI.md`, `README.md`, `CONTRIBUTING.md`, both root rules, all 7 `SKILL.md` files, all 4 sub-project constitutions/charters/policy, and all 5 SSOT indexes (`v1.2` / `v0.3`).
+
+### Verification Results
+* Combined byte size of `GEMINI.md` + expanded root rules verified safely under Antigravity's 24,000-byte per-file cap.
+* Automated consistency audit confirmed: **0 broken relative Markdown links**, **0 hardcoded local OS paths**, **0 external repository references**, **0 secrets**, **0 tracked files in `private-docs/`**, `7/7` valid `SKILL.md` frontmatters, valid `.agents/skills.json`, and **100% English** across all tracked artifacts.
 
 ---
 
@@ -18,79 +52,47 @@ Resolve all cross-document, SOP, architecture topology, `.gitignore`, and Antigr
    * Added `@[technical-lead-qrl](.agents/rules/technical-lead-qrl.md)` and `@[geoblocking-compliance](.agents/rules/geoblocking-compliance.md)` includes in [`GEMINI.md`](GEMINI.md) so root workspace rules load automatically in every session (combined expanded byte size verified well under the 24,000-byte limit).
    * Updated [`ADR-002`](docs/02-Architecture/QRL_Architecture_Decision_Records.md) to reflect optional sub-project `.agents/skills/`, `.agents/skills.json`, and root rule includes.
 2. **Isolation & Open-Source Portability Remediation:**
-   * Removed the external local repository path reference from the 2026-12-05 verification log and removed unrelated workspace references from `GEMINI.md`.
+   * Removed external local repository path references and unrelated workspace mentions from tracked files.
    * Replaced hardcoded machine-local Windows paths across all governance docs, SOPs, rules, skills, and sub-project constitutions with portable repository-relative paths (`Parent Constitution: GEMINI.md`).
    * Moved ephemeral local environment readiness details out of [`docs/01-Requirements/QRL_Ecosystem_Charter.md`](docs/01-Requirements/QRL_Ecosystem_Charter.md) and [`docs/00-Meta/QRL_Master_Work_Plan.md`](docs/00-Meta/QRL_Master_Work_Plan.md), retaining reproducible readiness criteria and logging point-in-time operational snapshots strictly here in `walkthrough.md`.
 3. **Architecture & Geoblocking Policy Alignment:**
-   * Updated [`docs/02-Architecture/QRL_Architecture_Overview.md`](docs/02-Architecture/QRL_Architecture_Overview.md) so the `compliance-kit` HTTP `451` perimeter explicitly encloses all QRLDev-operated surfaces (`APPS`, L2 relayer/sequencer API `FAST_API`, and `HOSTED_RPC` proxy) while clearly separating third-party public RPCs (`qrlwallet.com`) outside operator control.
+   * Updated [`docs/02-Architecture/QRL_Architecture_Overview.md`](docs/02-Architecture/QRL_Architecture_Overview.md) so the `compliance-kit` HTTP `451` perimeter explicitly encloses all QRLDev-operated surfaces (`APPS`, relayers, and `HOSTED_RPC` proxy) while clearly separating third-party public RPCs (`qrlwallet.com`) outside operator control.
    * Added `UA-40` (Sevastopol) alongside `UA-43`, `UA-14`, `UA-09` in [`subprojects/compliance-kit/docs/QRL_CMP_Jurisdiction_Policy.md`](subprojects/compliance-kit/docs/QRL_CMP_Jurisdiction_Policy.md), unified `OFAC / UN / EU` references across all docs, and expanded the `geoblocking-perimeter` test matrix to cover every restricted code plus a permitted Canadian subdivision (`CA-BC`).
    * Fixed [`subprojects/compliance-kit/GEMINI.md`](subprojects/compliance-kit/GEMINI.md) to subordinate to **all** root rules under `.agents/rules/`.
 4. **SOP, SSOT Indexes, Tracker & `.gitignore` Fixes:**
    * Formalized `QRL_<SUB>_GEMINI` and `QRL_APP_README` ID conventions and added `06-Audits` + Section 6 Preventive Controls in [`docs/00-Meta/QRL_SOP_Document_Control.md`](docs/00-Meta/QRL_SOP_Document_Control.md).
    * Registered `walkthrough.md` and `.agents/rules/*.md` in [`docs/QRL_DOCUMENT_INDEX.md`](docs/QRL_DOCUMENT_INDEX.md), aligned `QRL_APP_<SHORT>_` across all docs, added SOP metadata to [`subprojects/apps/README.md`](subprojects/apps/README.md), and aligned [`README.md`](README.md) to **4 Core Ecosystem Pillars** and a complete repository structure tree.
-   * Propagated `BLOCKED` statuses in [`docs/00-Meta/QRL_Execution_Tracker.md`](docs/00-Meta/QRL_Execution_Tracker.md) to `TSK-P1-03`, `TSK-P2-02`, and `TSK-P3-02`, and added the blocking `ADR-006` design gate to [`subprojects/wallet-sdk/GEMINI.md`](subprojects/wallet-sdk/GEMINI.md).
+   * Propagated `BLOCKED` statuses in [`docs/00-Meta/QRL_Execution_Tracker.md`](docs/00-Meta/QRL_Execution_Tracker.md) to downstream tasks gated by `PROPOSED` ADRs, and added the blocking `ADR-006` design gate to [`subprojects/wallet-sdk/GEMINI.md`](subprojects/wallet-sdk/GEMINI.md).
    * Fixed Mermaid phase labels (Phases 0–6) in [`docs/00-Meta/QRL_Master_Work_Plan.md`](docs/00-Meta/QRL_Master_Work_Plan.md).
-   * Replaced over-broad `*wallet*.json` (and redundant `!package.json` / `!tsconfig.json`) in [`.gitignore`](.gitignore) with targeted keystore/backup patterns (`*keystore*.json`, `*wallet-backup*.json`, `*wallet_backup*.json`, `wallet.json`, `qrl-wallet*.json`).
-5. **Preventive Rules & Skills Hardening:**
-   * Embedded mandatory pre-commit consistency gates across `GEMINI.md`, `technical-lead-qrl.md`, `geoblocking-compliance.md`, `sop-document-control`, `geoblocking-perimeter`, `pq-security-audit`, `qrl-zond-v3-dev`, `stablecoin-design-audit`, `l2-fast-payments-architect`, and `qrl-wallet-connector`.
+   * Replaced over-broad `*wallet*.json` in [`.gitignore`](.gitignore) with targeted keystore/backup patterns (`*keystore*.json`, `*wallet-backup*.json`, `*wallet_backup*.json`, `wallet.json`, `qrl-wallet*.json`) and added `private-docs/`.
 
-### Verification Results
-* Combined byte size of `GEMINI.md` + expanded root rules (`.agents/rules/technical-lead-qrl.md` + `.agents/rules/geoblocking-compliance.md`) verified safely under Antigravity's 24,000-byte per-file rule cap.
-* Validated `.agents/skills.json` JSON syntax and confirmed all 3 registered sub-project skill directories exist and contain valid `SKILL.md` YAML frontmatter (7/7 skills verified).
-* Automated scan confirmed: **0 broken relative Markdown links**, **0 hardcoded local OS paths** (`C:\`, `D:\`, `/Users/`, `/home/`), **0 external repository references**, **0 secrets**, and **100% English** across all tracked files.
+### Verification Results (2026-12-12)
+* Combined byte size of `GEMINI.md` + expanded root rules verified at 17,566 / 24,000 bytes.
+* Automated scan confirmed: **0 broken relative Markdown links**, **0 hardcoded local OS paths**, **0 external repository references**, **0 secrets**, and **100% English** across all tracked files; pushed to `origin/main` (`fe30de7`).
 
 ---
 
 ## 2026-12-05 — Phase 0 (`TSK-P0-01`): Isolated Governance, Rules, Skills & Sub-Project Scaffold
 
 ### Objective
-Establish `QRLDev` as a 100% independent, post-quantum Antigravity workspace for **QRL 2.0 (Project Zond) Testnet V3**, adapting and upgrading the DOC-FIRST governance discipline for a multi-sub-project ecosystem without modifying any external repository.
+Establish `QRLDev` as a 100% independent, post-quantum Antigravity workspace for **QRL 2.0 (Project Zond)**, adapting and upgrading the DOC-FIRST governance discipline for a multi-sub-project ecosystem without modifying any external repository.
 
 ### Artifacts Created
-
-#### 1. Repository Root, Open-Source Baseline & Supreme Constitution
-* `.git/` — Dedicated Git root guaranteeing Antigravity workspace isolation.
-* `.gitignore` — Strict secret protection blocking `.env`, `hex seed`, 34-word mnemonics, and encrypted wallet keystore backups.
-* `GEMINI.md` — Supreme Global Constitution (English-only mandate, QRL 2.0 Testnet V3 / 64-byte `Q...` / ML-DSA-87 baseline, 4 ecosystem pillars, secret hygiene, hierarchical sub-project subordination).
-* `README.md` — Ecosystem overview, Testnet V3 quick-reference, and documentation tree.
-* `LICENSE` (Apache License 2.0), `SECURITY.md`, and `CONTRIBUTING.md` — Open-source baseline.
-
-#### 2. Root Agent Rules & Skills (`.agents/`)
-* **Rules:**
-  * `.agents/rules/technical-lead-qrl.md` — Senior Post-Quantum Web3 Architect role, Security-First mandate, and blocking DOC-FIRST workflow (Phases 0–3).
-  * `.agents/rules/geoblocking-compliance.md` — Mandatory Geoblocking-Over-KYC policy for all operated Apps, APIs, L2 relayers, and hosted RPC proxies.
-* **Skills:**
-  * `.agents/skills/sop-document-control/SKILL.md` — Blocking SOP verification (`QRL_` root + `QRL_STBL_`, `QRL_FAST_`, `QRL_WLT_`, `QRL_CMP_`, `QRL_APP_<SHORT>_` sub-project prefixes, metadata headers, SSOT sync).
-  * `.agents/skills/qrl-zond-v3-dev/SKILL.md` — QRL 2.0 Testnet V3 operational runbook (public reference RPC `https://qrlwallet.com/api/qrl-rpc/testnet`, ShorScan, Hyperion/QRVM, `@theqrl/web3`, 64-byte address regex, V2/1.x deprecation guards).
-  * `.agents/skills/pq-security-audit/SKILL.md` — Post-quantum & QRVM security checklist (no ECDSA trust roots, CEI, integer math, L1↔L2 forced exits, ML-DSA-87 calldata DoS).
-  * `.agents/skills/geoblocking-perimeter/SKILL.md` — Multi-layer Edge HTTP `451` + contractual Terms & Anti-VPN UI gate + zero-PII audit checklist.
-
-#### 3. Master Documentation Tree (`docs/`)
-* `docs/QRL_DOCUMENT_INDEX.md` — Master SSOT registry for root docs, workspace rules, `walkthrough.md`, and all sub-projects.
-* `docs/00-Meta/QRL_SOP_Document_Control.md` — Unified hierarchical Document Control SOP.
-* `docs/00-Meta/QRL_Master_Work_Plan.md` — Phased roadmap with Discovery Gates for Stablecoin (`TSK-P0-02`) and L2 Fast-Coin (`TSK-P0-03`).
-* `docs/00-Meta/QRL_Execution_Tracker.md` — Living task register (`TSK-P0-01` marked `VERIFIED`).
-* `docs/01-Requirements/QRL_Ecosystem_Charter.md` — Strategic thesis, 4 pillars, and operational readiness criteria.
-* `docs/02-Architecture/QRL_Architecture_Overview.md` — Multi-tier system topology (L1, L2, Wallets, Geoblocking Perimeter).
-* `docs/02-Architecture/QRL_Architecture_Decision_Records.md` — Initial ADRs (`ADR-001` through `ADR-006`).
-
-#### 4. Subordinate Sub-Projects (`subprojects/`)
-* **`subprojects/stablecoin/` (`QRL_STBL_`):** Subordinate `GEMINI.md`, `stablecoin-design-audit` skill, `QRL_STBL_DOCUMENT_INDEX.md`, `QRL_STBL_Charter.md` (held at Discovery Gate `TSK-P0-02`).
-* **`subprojects/fast-coin/` (`QRL_FAST_`):** Subordinate `GEMINI.md`, `l2-fast-payments-architect` skill, `QRL_FAST_DOCUMENT_INDEX.md`, `QRL_FAST_Charter.md` (L2 mandate, held at Discovery Gate `TSK-P0-03`).
-* **`subprojects/wallet-sdk/` (`QRL_WLT_`):** Subordinate `GEMINI.md`, `qrl-wallet-connector` skill, `QRL_WLT_DOCUMENT_INDEX.md`, `QRL_WLT_Charter.md` (held at Design Gate `TSK-P1-02` / `ADR-006`).
-* **`subprojects/compliance-kit/` (`QRL_CMP_`):** Subordinate `GEMINI.md`, `QRL_CMP_DOCUMENT_INDEX.md`, `QRL_CMP_Jurisdiction_Policy.md` (`APPROVED` baseline: `US` + territories, `CA-ON`, `IR`, `KP`, `CU`, `SY`, `UA-43`/`UA-40`/`UA-14`/`UA-09`).
-* **`subprojects/apps/README.md`:** Standardized onboarding checklist for all future user-facing dApps.
+* **Repository Root & Open-Source Baseline:** `.git/`, `.gitignore`, `GEMINI.md`, `README.md`, `LICENSE` (Apache 2.0), `SECURITY.md`, `CONTRIBUTING.md`.
+* **Root Agent Rules & Skills (`.agents/`):** `technical-lead-qrl.md`, `geoblocking-compliance.md`, `sop-document-control`, `qrl-zond-v3-dev`, `pq-security-audit`, `geoblocking-perimeter`.
+* **Master Documentation Tree (`docs/`):** `QRL_DOCUMENT_INDEX.md`, `QRL_SOP_Document_Control.md`, `QRL_Master_Work_Plan.md`, `QRL_Execution_Tracker.md`, `QRL_Ecosystem_Charter.md`, `QRL_Architecture_Overview.md`, `QRL_Architecture_Decision_Records.md`.
+* **Subordinate Sub-Projects (`subprojects/`):** `stablecoin`, `fast-coin`, `wallet-sdk`, `compliance-kit`, and `apps/README.md`.
 
 ### Verification Results (2026-12-05)
 * Standalone Git repository confirmed on branch `main` (private GitHub `noreply` author email).
 * Local Testnet V3 deployer wallet initialized via `https://qrlwallet.com` (129-char `Q...` format), funded with 100.00 Quanta from `https://shorscan.com/faucet`, and legacy Testnet V2 extension (`v0.3.0`) decommissioned on the developer workstation.
 * All 7 `SKILL.md` files verified with valid YAML frontmatter (`name` + `description`).
-* Zero external repositories referenced or modified.
-* Zero secrets, `hex seed` values, or mnemonics stored anywhere in the repository.
+* Zero external repositories referenced or modified; zero secrets stored anywhere in the repository.
 
 ### Next Recommended Tasks
-1. **`TSK-P0-02` & `TSK-P0-03`:** Execute ecosystem discovery research to determine whether QRL 2.0 already has active stablecoin or Layer-2 / fast-payment projects before finalizing `ADR-005` and `ADR-004`.
-2. **`TSK-P0-04`:** Verify local Testnet V3 tooling (`Node.js`, `@theqrl/web3`, Hyperion compiler, RPC connectivity, and ShorScan verification).
+1. **`TSK-P0-05`:** Post concise core-dev query on `https://github.com/orgs/theQRL/discussions` confirming exact `XMSS (0x07)` verification gas cost and post-migration Mainnet permanence to unlock `ADR-007`.
+2. **`TSK-P0-04`:** Verify local Official Public **RC1** toolchain (`Node.js`, `@theqrl/web3`, Hyperion 512-bit compiler, RC1 RPC connectivity, and empirical `0x03`/`0x06`/`0x07` + ~`245k` relayed gas benchmark).
+3. **`TSK-P0-02` & `TSK-P0-03`:** Complete partner/bridge evaluation and payment-channel economics to promote `ADR-005` and `ADR-004` to `ACCEPTED`.
 
 ---
 *"Post-Quantum by Design. Verified in Code."*

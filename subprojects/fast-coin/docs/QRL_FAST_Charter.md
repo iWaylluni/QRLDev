@@ -1,28 +1,28 @@
-# L2 Fast-Coin Sub-Project Charter
-## Scope, Layer-2 Mandate & Open Discovery Gate
+# Fast Payments Sub-Project Charter
+## Scope, Phased Sponsorship-to-Channels Architecture & Open Gates
 
 > **ID:** QRL_FAST_Charter  
-> **Version:** 0.2  
-> **Last Updated:** 2026-12-12  
+> **Version:** 0.3  
+> **Last Updated:** 2026-12-14  
 > **Status:** DRAFT  
 > **Parent Constitution:** `GEMINI.md`  
 
 ---
 
 ## 1. Objective
-Deliver a post-quantum currency engineered for **extremely fast (sub-second) and ultra-low-cost transactions** operating on a **Layer-2 (L2)** anchored to QRL 2.0 (Project Zond) L1.
+Deliver **instant, gasless, ultra-low-cost USD payment UX** anchored to **QRL 2.0 (Project Zond RC1 → Mainnet)**—eliminating both L1 confirmation latency (~60s blocks / ~4–6h finality) and native gas-token onboarding friction while staying strictly non-custodial (`ADR-003`, `ADR-004`).
 
-## 2. Current Status: Discovery Gate (`TSK-P0-03`)
-The L2 architecture is intentionally held in **`DRAFT`** pending ecosystem research:
-1. Investigate whether any QRL 2.0 Layer-2, rollup, payment hub, or fast-transaction protocol already exists or is under development.
-2. Evaluate adopting/building on an existing QRL L2 vs. designing a dedicated post-quantum L2 / payment channel hub anchored to QRVM.
-3. Record the selected architecture in `ADR-004` (`docs/02-Architecture/QRL_Architecture_Decision_Records.md`).
+## 2. Current Status: Decision Gates (`TSK-P0-03`, `TSK-P0-04`, `ADR-004`)
+The formal protocol specification remains in **`DRAFT`** pending empirical RC1 gas benchmarking:
+1. **Rollups Deferred Out of Critical Path:** Full optimistic/ZK rollups over 512-bit QRVM and ~4.6 KB signatures are deferred to long-term scaling research (Phase 6+).
+2. **Stage 1 — Gas Sponsorship & Preconfirmations (RC1 Demo):** Geofenced relayers + Hyperion meta-tx verification via `mldsa87verify` (~`245,000` gas budget per check; Keccak-512 `"\x19QRL Signed Message:\n"` + `"ZOND"` + `0x01`).
+3. **Stage 2 — Non-Custodial Contract Payment Channels:** Hub-and-spoke contract channels verifying dual ML-DSA-87 state signatures (`0x03`, `125,000` gas) + monotonic version numbers + HTLCs with L1 forced exits.
+4. Record finalized parameters in `ADR-004` (`docs/02-Architecture/QRL_Architecture_Decision_Records.md`).
 
 ## 3. Target Performance & Security Profile
-* **Execution Speed:** Sub-second user confirmation UX (overcoming L1's ~60s block cadence).
-* **Transaction Cost:** Near-zero per transfer via L2 batching / off-chain state transitions.
-* **Security Anchor:** Post-quantum settlement and forced-exit guarantees on QRL 2.0 L1 (ML-DSA-87, 64-byte addresses).
-* **Ecosystem & Compliance Interoperability:** Seamless support for `wallet-sdk` 1-click signing, bridged `stablecoin` transfers, and `compliance-kit` HTTP `451` geoblocking on all QRLDev-operated relayer endpoints.
+* **User Experience:** Near-instant payment confirmation with zero native QRL required in the user's wallet.
+* **Cryptography:** Strictly **ML-DSA-87** (FIPS 204); **NEVER XMSS** in payment channels; zero ECDSA/Lightning assumptions.
+* **Compliance & Non-Custodial Integrity:** No unlicensed custodial ledger; all QRLDev-operated relayer/hub APIs enforced behind `subprojects/compliance-kit` HTTP `451` geoblocking.
 
 ---
 *"Post-Quantum by Design. Verified in Code."*

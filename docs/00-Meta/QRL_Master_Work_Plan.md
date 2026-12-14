@@ -1,19 +1,19 @@
 # Master Work Plan: QRLDev Ecosystem
-## Strategic Roadmap, Discovery Gates, Work Streams & Milestones
+## Strategic Roadmap, Decision Gates, Work Streams & Milestones
 
 > **ID:** QRL_Master_Work_Plan  
-> **Version:** 1.1  
-> **Last Updated:** 2026-12-12  
+> **Version:** 1.2  
+> **Last Updated:** 2026-12-14  
 > **Status:** APPROVED  
 
 ---
 
 ## 1. Executive Overview
-**QRLDev** is a sovereign, post-quantum decentralized financial and application ecosystem engineered natively for **QRL 2.0 (Project Zond)**. Its mission is to provide the foundational monetary rails, Layer-2 speed, direct-connect non-custodial wallets, and regulatory geoblocking perimeter needed to support scalable, quantum-resistant applications.
+**QRLDev** builds a post-quantum USD payment and custody ecosystem engineered around a **chain-agnostic TypeScript SDK core** with **QRL 2.0 (Project Zond RC1)** as its primary chain adapter (`ADR-008`). Our initial wedge focuses on a single end-to-end demonstrable product on RC1 (Phases 0–2, independent of Mainnet ETA): **a USD stablecoin rail protected by a Hybrid Root Vault (`ADR-007`), a direct-connect ML-DSA-87 wallet, and gas-sponsored instant payments (~245k gas via relayers)**—with **no native protocol token** in initial phases.
 
 ### Velocity Model
-1. **AI-Augmented Engineering Sprints (Hours / Days):** Governance, ecosystem research, formal specifications, ADRs, smart contract engineering, SDKs, and frontend/compliance implementation.
-2. **External Operational Horizons (Weeks):** Third-party post-quantum security audits, public Testnet V3 stress testing, QRL 2.0 Mainnet launch alignment, and multi-sig operational readiness.
+1. **AI-Augmented Engineering Sprints (Hours / Days):** Governance, core-dev Q&A, RC1 gas benchmarking, formal ADRs, `KeyKit`/SDK core, Hyperion smart contracts, hybrid vault tests, and end-to-end RC1 demo.
+2. **External Operational Horizons (Weeks):** Third-party post-quantum security audits, QRL 2.0 Mainnet launch alignment, licensed third-party fiat ramp / issuer partner onboarding, and multi-party vault operational readiness.
 
 ---
 
@@ -21,14 +21,14 @@
 
 ```mermaid
 flowchart TD
-    P0["Phase 0 (M0): Governance, Ecosystem Discovery & Testnet V3 Verification"]
-    P1_CMP["Phase 1 / Stream A (M1): Compliance Kit (Geoblocking-Over-KYC)"]
-    P1_WLT["Phase 1 / Stream B (M1): Wallet & Direct Connector SDK (ML-DSA-87)"]
-    P2_STBL["Phase 2 / Stream C (M2): Post-Quantum Stablecoin"]
-    P3_FAST["Phase 3 / Stream D (M3): Ultra-Fast Low-Cost L2 Currency"]
-    P4_APPS["Phase 4 / Stream E (M4): Ecosystem dApps & End-to-End Integration"]
-    P5_AUDIT["Phase 5 (M5): Security Audits & Testnet V3 Stress Testing"]
-    P6_MAIN["Phase 6 (M6): QRL 2.0 Mainnet Launch & Governance"]
+    P0["Phase 0 (M0): Governance, Discovery, RC1 Verification & Core-Dev XMSS Query"]
+    P1_CMP["Phase 1 / Stream A (M1): Compliance Kit (Geoblocking + Two-Layer Boundary)"]
+    P1_WLT["Phase 1 / Stream B (M1): Portable SDK Core (KeyKit) & Direct Wallet (ADR-006/008)"]
+    P2_STBL["Phase 2 / Stream C (M2): Hybrid Root Vault (ADR-007) & Imported USD Rail (ADR-005)"]
+    P3_FAST["Phase 3 / Stream D (M3): Gas-Sponsored Relayer (~245k gas) -> Contract Payment Channels (ADR-004)"]
+    P4_APPS["Phase 4 / Stream E (M4): End-to-End RC1 Demo & Flagship Payment dApp"]
+    P5_AUDIT["Phase 5 (M5): External Security Audits & RC1/Pre-Mainnet Stress Testing"]
+    P6_MAIN["Phase 6 (M6): QRL 2.0 Mainnet Launch, Partner Ramps & Future Scaling Research"]
 
     P0 --> P1_CMP
     P0 --> P1_WLT
@@ -46,36 +46,36 @@ flowchart TD
 
 ## 3. Phased Implementation Roadmap
 
-### Phase 0: Governance Scaffold & Ecosystem Discovery (Milestone M0 — ACTIVE)
-* **Objective:** Establish isolated Antigravity governance, research existing QRL 2.0 community/official projects to avoid reinventing wheels, and verify local Testnet V3 tooling.
+### Phase 0: Governance, Ecosystem Discovery & RC1 Baseline (Milestone M0 — ACTIVE)
+* **Objective:** Lock architectural decisions (`ADR-004` through `ADR-007`), validate QRL 2.0 Official Public **RC1** tooling empirically, and confirm `XMSS (0x07)` permanence with QRL core devs.
 * **Key Deliverables:**
-  * Root Constitution (`GEMINI.md`), Agent Rules, Skills, `.agents/skills.json`, SOP, Master Docs, and Subordinate Sub-Projects (**Complete**).
-  * **Discovery Gate 1 (`stablecoin`):** Research whether any stablecoin protocol, bridge, or ZRC-20 stablecoin standard already exists or is under development on QRL 2.0 -> lock `ADR-005`.
-  * **Discovery Gate 2 (`fast-coin`):** Research whether any QRL 2.0 Layer-2, rollup, state-channel, or fast-payment network already exists or is planned -> lock `ADR-004`.
-  * **Testnet V3 Toolchain Baseline:** Verify Node.js, `@theqrl/web3`, Hyperion compiler, RPC connectivity (`https://qrlwallet.com/api/qrl-rpc/testnet`), and ShorScan verification workflow using a faucet-funded Testnet V3 deployer wallet (ephemeral environment balances recorded strictly in `walkthrough.md`).
+  * Governance, preventive rules/skills, `.agents/skills.json`, and `ADR-001`/`002`/`003`/`008` (**Complete**).
+  * **Discovery Gates (`TSK-P0-02` & `TSK-P0-03`):** Finalize partner/bridge evaluation for the imported USD rail (`ADR-005`) and payment-channel economics (`ADR-004`).
+  * **RC1 Toolchain & Gas Benchmark (`TSK-P0-04`):** Verify Node.js, `@theqrl/web3`, RC1 Hyperion compiler, ShorScan RC1 RPC (`https://qrlwallet.com/api/qrl-rpc/testnet`), and empirically benchmark `0x03` (`125,000` gas), `0x06`, `0x07`, and relayed `mldsa87verify` (~`245,000` gas).
+  * **Core-Dev GitHub Discussions Query (`TSK-P0-05`):** Open public inquiry on `https://github.com/orgs/theQRL/discussions` confirming `XMSS (0x07)` exact gas cost and post-migration Mainnet permanence to unlock `ADR-007`.
 
-### Phase 1: Foundational Shared Modules (Milestone M1)
-* **`compliance-kit`:** Deliver the reusable Edge/API/relayer/RPC IP geoblocking middleware + contractual Terms & Anti-VPN UI gate enforcing `subprojects/compliance-kit/docs/QRL_CMP_Jurisdiction_Policy.md` (blocking US + territories, Ontario/Canada, and OFAC/UN/EU sanctioned regions with zero PII).
-* **`wallet-sdk`:** Complete `ADR-006` (`TSK-P1-02`) before building the QRL V3 dApp Provider interface (64-byte `Q...` addresses, ML-DSA-87 local signing) and reference direct-connect non-custodial wallet (`TSK-P1-03`).
+### Phase 1: Foundational Shared Modules (Milestone M1 — Runs in RC1)
+* **`compliance-kit` (`TSK-P1-01`):** Reusable Edge/API/relayer/RPC IP geoblocking middleware (HTTP `451`) + contractual Terms & Anti-VPN UI gate enforcing `QRL_CMP_Jurisdiction_Policy.md` (Zero-PII).
+* **`wallet-sdk` (`TSK-P1-02`, `TSK-P1-03`):** Lock `ADR-006`, build chain-agnostic TypeScript SDK core (`KeyKit`, signature-scheme descriptors, `ChainAdapter` — `ADR-008`), and deliver direct-connect non-custodial ML-DSA-87 wallet supporting Keccak-512 `"ZOND"` `0x01` gasless meta-tx signing.
 
-### Phase 2: Post-Quantum Stablecoin Protocol (Milestone M2)
-* Finalize `QRL_STBL_` technical specification based on Discovery Gate 1 and `ADR-005` (evaluating non-custodial crypto-collateralized CDP vs. integration with existing QRL stablecoin infrastructure).
-* Implement, test, and deploy ZRC-20 stablecoin smart contracts on Testnet V3 and verify source code on ShorScan.
+### Phase 2: Hybrid Root Vault & Imported USD Rail (Milestone M2 — Runs in RC1)
+* Finalize `ADR-005` & `ADR-007` and build the **Hybrid Root Vault** (`M-of-N ML-DSA-87` **AND** `1 hash signature` behind a timelocked replaceable verifier) + capped-mint USD token contract (`QRL_STBL_`) with **Honest Layer Labeling** and automated invariant tests (proving mint succeeds only with valid dual-family quorum within period caps).
+* Deploy and verify on QRL 2.0 **RC1** (`shorscan.com`). *(QRL-collateralized CDP explicitly deferred until deep liquidity & oracles exist.)*
 
-### Phase 3: Ultra-Fast, Ultra-Low-Cost L2 Currency (Milestone M3)
-* Finalize `QRL_FAST_` architecture based on Discovery Gate 2 and `ADR-004` (L2 execution / rollup / payment hub anchored to QRL 2.0 L1 for post-quantum settlement finality).
-* Implement L1 anchor/bridge contracts, L2 execution/settlement prototype (with geofenced QRLDev-operated relayers), and forced-exit safety guarantees.
+### Phase 3: Fast Payment Rail — Gas Sponsorship & Contract Payment Channels (Milestone M3)
+* Finalize `ADR-004` based on `TSK-P0-04` RC1 gas benchmarks.
+* **Stage 1 (RC1 Demo):** Geofenced gas-sponsor relayer (`~245k` gas via `mldsa87verify`) + signed preconfirmations so users pay USD with zero native QRL friction.
+* **Stage 2 (Post-Mainnet Scaling):** Non-custodial hub-and-spoke contract payment channels (strictly ML-DSA-87; NEVER XMSS) with trust-minimized L1 forced exits. *(Full rollups deferred out of the critical path.)*
 
-### Phase 4: First Ecosystem dApps & Direct-Connect Integration (Milestone M4)
-* Mount flagship applications under `subprojects/apps/<app-name>/` (`QRL_APP_<SHORT>_`).
-* Integrate `wallet-sdk` (1-click direct wallet connection) and `compliance-kit` (mandatory 3-layer geoblocking) across every App.
+### Phase 4: End-to-End RC1 Demo & Flagship Payment App (Milestone M4)
+* Mount flagship payment application under `subprojects/apps/<app-name>/` (`QRL_APP_<SHORT>_`) demonstrating end-to-end flow on RC1: capped hybrid-vault mint -> 1-click wallet connect -> gas-sponsored USD payment in seconds, protected by `compliance-kit`.
 
-### Phase 5: Post-Quantum Security Audit & Testnet V3 Public Stress Testing (Milestone M5)
-* Exhaustive `pq-security-audit` verification, invariant/economic fuzzing, L1↔L2 exit drills, and full-matrix geoblocking penetration verification.
-* External security audit engagement before Mainnet capital exposure.
+### Phase 5: External Post-Quantum Security Audit & Pre-Mainnet Readiness (Milestone M5)
+* External third-party audit of Hyperion contracts (Hybrid Vault, USD token, sponsored relayer verifier, payment channels) — never replaced by AI agents alone.
+* Confirm licensed third-party fiat ramp / issuer partner agreements (`ADR-003`), full-matrix geoblocking penetration tests, and RC1/pre-mainnet stress testing.
 
-### Phase 6: QRL 2.0 Mainnet Launch & Governance (Milestone M6)
-* Multi-sig governance deployment, Mainnet contract verification, operational monitoring, and phased liquidity/L2 rollout aligned with QRL 2.0 Mainnet availability.
+### Phase 6: QRL 2.0 Mainnet Launch & Long-Term Scaling (Milestone M6)
+* Low-cap Mainnet launch with public proof-of-reserves, offline monotonic hardware for root hash keys, planned verifier rotation to stateless `SLH-DSA` once QRL activates it, and optional secondary chain adapters (`ADR-008`) / signature aggregation research.
 
 ---
 
@@ -83,11 +83,12 @@ flowchart TD
 
 | Risk | Impact | Probability | Mitigation |
 | :--- | :--- | :--- | :--- |
-| **QRL 2.0 L1 Latency (~60s) & ML-DSA-87 Size (~4.6 KB)** | High | High | Offload high-frequency/micro-cost transfers to the L2 architecture (`fast-coin`) with batched L1 settlement. |
-| **Testnet V3 Tooling / Protocol Evolution** | Medium | High | Pin versions, abstract RPC/wallet providers inside `wallet-sdk`, track QRL Discord `#testnet` / `#smart-contracts` updates. |
-| **Stablecoin Regulatory / KYC Conflict** | High | Medium | Prefer non-custodial on-chain collateralization (CDP) or clean separation from custodial fiat rails; enforce `compliance-kit` geoblocking on all operated interfaces. |
-| **Secret Exposure (`hex seed` / 34-word mnemonic)** | Critical | Low | Strict `.gitignore`, local `.env` only, mandatory pre-commit secret checks in `qrl-zond-v3-dev` and `pq-security-audit`. |
-| **Cross-Project Rule Leakage / Governance Drift** | Medium | Low | Dedicated Git root, explicit isolation mandate in `GEMINI.md`, `@[label](path)` rule includes, `.agents/skills.json`, and mandatory pre-commit consistency audit in `sop-document-control`. |
+| **QRL 2.0 Mainnet Delay or RC1 Breaking Changes** | High | High | Keep Phases 0–2 running on RC1; isolate chain-specific logic behind `ChainAdapter` and a chain-agnostic TypeScript SDK core (`ADR-008`). |
+| **QRL 2.0 L1 Latency (~60s), Finality (~4–6h) & Gas (~125k / ~245k)** | High | High | Use gas-sponsored meta-tx + signed preconfirmations first, then contract payment channels (`ADR-004`); size bridge confirmations to 4–6h finality. |
+| **Stateful XMSS Key Reuse or `0x07` Post-Migration Deprecation** | Critical | Medium | Confirm `0x07` permanence via `TSK-P0-05`; never use XMSS in wallets/channels; enforce strict `AND` quorum + offline monotonic hardware + replaceable verifier (`ADR-007`). |
+| **Uncapped Minting / Privileged Key Compromise** | Critical | Medium | Enforce hard per-period mint caps, timelocks, and dual-family Hybrid Root Vault quorum on all mint/pause/upgrade paths (`ADR-005`, `ADR-007`). |
+| **Regulatory / Custodial Scope Creep (Fiat / Ledger)** | High | Medium | Enforce Two-Layer Boundary (`ADR-003`): Zero-PII non-custodial protocol + `compliance-kit` geoblocking; delegate all fiat ramps/KYC to licensed third-party partners. |
+| **Secret Exposure (`hex seed` / Mnemonic / XMSS State)** | Critical | Low | Strict `.gitignore` (incl. `private-docs/`), local `.env` only, mandatory pre-commit checks in `pq-security-audit` & `sop-document-control`. |
 
 ---
 *"Post-Quantum by Design. Verified in Code."*
